@@ -1,3 +1,4 @@
 statefulset:
   replicas: 2
+  imageRepo: prudhvi0906/mongodb
   imageVersion: v2

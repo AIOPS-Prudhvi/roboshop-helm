@@ -28,7 +28,7 @@ spec:
     spec:
       containers:
       - name: nginx
-        image: prudhvi0906/mongodb:{{ .Value.statefulset.imageVersion }}
+        image: "{{ .Value.statefulset.imageRepo }}:{{ .Value.statefulset.imageVersion }}"
         volumeMounts:
         - name: www
           mountPath: /data/db
