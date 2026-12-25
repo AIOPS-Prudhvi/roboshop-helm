@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongodb
+  namespace: roboshop
+  labels:
+    project: roboshop
+    env: dev
+    tier: database
+    component: mongodb
+spec:
+  selector:
+    matchLabels:
+      project: roboshop
+      env: dev
+      tier: database
+      component: mongodb # has to match .spec.template.metadata.labels
+  serviceName: "mongodb-headless"
+  replicas: {{ .values.StatefulSet.replicas }} # by default is 1
+  minReadySeconds: 10 # by default is 0
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        env: dev
+        tier: database
+        component: mongodb # has to match .spec.selector.matchLabels
+    spec:
+      containers:
+      - name: nginx
+        image: prudhvi0906/mongodb:{{ .Value.statefulset.imageVersion}}
+        volumeMounts:
+        - name: www
+          mountPath: /data/db
+  volumeClaimTemplates:
+  - metadata:
+      name: www
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      storageClassName: "roboshop-ebs"
+      resources:
+        requests:
+          storage: 1Gi
